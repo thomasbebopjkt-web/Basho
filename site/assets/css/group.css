@@ -236,3 +236,16 @@ body.g .sec-head .no b { color: inherit; text-decoration: underline; text-underl
 @media (max-width: 900px) { .people { grid-template-columns: 1fr; } .person__face { aspect-ratio: 16 / 10; } }
 .person__face img { filter: grayscale(1) contrast(1.05); transition: filter .5s; }
 .person:hover .person__face img { filter: none; }
+
+/* Basho OS: product screenshots */
+.shot { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 30px 80px rgba(21,19,15,.18); background: #fff; }
+.shot img { display: block; width: 100%; height: auto; }
+.ink .shot { border-color: rgba(242,237,228,.15); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.shot-cap { font-size: 13px; margin-top: 12px; }
+.feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.feat-grid > div { background: var(--paper2, #f2ede4); padding: 26px; }
+.ink .feat-grid { background: rgba(242,237,228,.15); border-color: rgba(242,237,228,.15); }
+.ink .feat-grid > div { background: var(--ink2); }
+.feat-grid h3 { font-size: 20px; margin: 0 0 8px; }
+.feat-grid p { margin: 0; }
+@media (max-width: 760px) { .feat-grid { grid-template-columns: 1fr; } }

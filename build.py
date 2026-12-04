@@ -139,7 +139,7 @@ def header():
 
 
 ENQUIRY_TYPES = ["Work with us (services)", "Invest or partner on a project", "Table booking or private event",
-                 "Bubble + Squeak Media", "Press or collaboration", "Something else"]
+                 "Bubble + Squeak Media", "Basho OS & POS (white label)", "Press or collaboration", "Something else"]
 
 
 def contact_form(default=None):
@@ -197,7 +197,7 @@ def footer():
         <p class="nl__note muted" role="status" aria-live="polite" style="font-size:13px;margin-top:8px"></p>
       </div>
       <div><p class="foot-h">Projects</p><ul>{venues}</ul></div>
-      <div><p class="foot-h">Company</p><ul><li><a href="/services/">Services</a></li><li><a href="/about/">About us</a></li><li><a href="/team/">Team</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <div><p class="foot-h">Company</p><ul><li><a href="/services/">Services</a></li><li><a href="/basho-os/">Basho OS</a></li><li><a href="/about/">About us</a></li><li><a href="/team/">Team</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       <div><p class="foot-h">Follow</p><ul><li><a href="{VENUES['bebop']['instagram']}" target="_blank" rel="noopener">BEBOP on Instagram</a></li><li><a href="{VENUES['briq-bistro']['instagram']}" target="_blank" rel="noopener">BRIQ on Instagram</a></li><li><a href="{VENUES['the-bluebell']['instagram']}" target="_blank" rel="noopener">The Bluebell on Instagram</a></li><li><a href="{VENUES['brock-butchery']['instagram']}" target="_blank" rel="noopener">Brock on Instagram</a></li>{wa}</ul></div>
     </div>
     <div class="legal"><span>© <span data-year>2026</span> PT Basho Projects Capital</span><span>Made in Senopati, Jakarta</span></div>
@@ -239,6 +239,8 @@ SEO_META = {
                        "Trivia Tuesdays at BEBOP, Jl. Senopati 61, hosted by Kara Chenoa. Every Tuesday from 20:00. Book a team table on WhatsApp."),
     "/bebop/private-hire/": ("Private Events & Parties in Senopati | BEBOP",
                              "Private hire at BEBOP in Senopati: birthdays, launches and takeovers with live music or resident DJs and Japanese plates."),
+    "/basho-os/": ("Basho OS & POS | White-Label Restaurant Software",
+                   "The operating system and POS behind BEBOP, BRIQ and The Bluebell, white-labelled for your venues. Custom builds too."),
     "/blog/": ("Journal | Stories from Senopati | Basho Projects",
                "Stories from Basho Projects in Senopati, Jakarta: openings, live jazz at BEBOP, The Bluebell and more."),
     "/blog/the-bluebell-public-house-opens-in-south-jakarta/": ("The Bluebell Public House Opens in Senopati, Jakarta",
@@ -2150,9 +2152,19 @@ page("/services/", "Restaurant & Bar Consultants in Jakarta | F&B Concept, Launc
   </div>
 </section>
 
+<section class="section">
+  <div class="wrap split split--center">
+    <div class="reveal"><div class="sec-head" style="border:0;padding:0"><span class="no"><b>05</b> / Software</span></div>
+      <h2 style="font-size:clamp(32px,4vw,60px)">Run on the system <span class="serif" style="font-family:var(--serif);font-weight:400;color:var(--hot)">we run on.</span></h2>
+      <p>Basho OS and Basho POS run our own venues every day, from the till and reservations to purchasing, costs and reporting. We white-label both for other operators, and build custom software when you need something they don’t do.</p>
+      <div class="btn-row"><a class="btn btn--hot" href="/basho-os/">See Basho OS & POS</a></div></div>
+    <figure class="shot reveal">{img("basho-os-home.jpg", "The Basho OS home screen, with figures blurred", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
+  </div>
+</section>
+
 <section class="section ink">
   <div class="wrap">
-    <div class="sec-head"><span class="no"><b>05</b> / Ways to pay</span></div>
+    <div class="sec-head"><span class="no"><b>06</b> / Ways to pay</span></div>
     <div class="offer">
       <div class="reveal feat" style="background:#221f1a;border-color:#221f1a"><span class="eyebrow">Monthly retainer</span><div class="price">IDR 20jt+</div><p>Continuous, accountable support across brand, marketing and operations, from IDR 20 million a month.</p></div>
       <div class="reveal feat" style="background:#221f1a;border-color:#221f1a"><span class="eyebrow">Revenue partner</span><div class="price">% share</div><p>Our fee moves with your growth. Embedded with your team for long-term commercial alignment.</p></div>
@@ -2164,7 +2176,7 @@ page("/services/", "Restaurant & Bar Consultants in Jakarta | F&B Concept, Launc
 
 <section class="section">
   <div class="wrap split">
-    <div><div class="sec-head" style="border:0;padding:0"><span class="no"><b>06</b> / FAQ</span></div><h2 style="font-size:clamp(32px,4vw,56px)">Before you ask</h2></div>
+    <div><div class="sec-head" style="border:0;padding:0"><span class="no"><b>07</b> / FAQ</span></div><h2 style="font-size:clamp(32px,4vw,56px)">Before you ask</h2></div>
     <div>{faq_html(services_faq)}</div>
   </div>
 </section>
@@ -2175,6 +2187,96 @@ page("/services/", "Restaurant & Bar Consultants in Jakarta | F&B Concept, Launc
       "serviceType": ["Restaurant consulting", "Bar consulting", "F&B concept development", "Hospitality marketing"],
       "parentOrganization": {"@type": "Organization", "name": "Basho Projects", "url": DOMAIN}}],
      enquiry="Work with us (services)")
+
+# ---------------------------------------------------------------- Basho OS
+# Screenshots come from the live system with every figure, name and phone number blurred. Never
+# add a screenshot that shows money, guests, staff, vendors or other internal data.
+
+OS_FEATURES = [
+    ("Every outlet on one screen", "Cash, revenue, costs, payables and margin for each outlet, day by day and month by month."),
+    ("Tasks that chase themselves", "Queues for finance, procurement, inventory, outlet supervisors, HR and CRM, with anything late or stuck flagged."),
+    ("Purchasing to payment", "Purchase requests, purchase orders, deliveries, vendor invoices, refunds and bills, tracked from start to finish."),
+    ("Reservations and floor plans", "Bookings across every outlet in list or timeline view, with a waitlist, guest records and table plans."),
+    ("Menu and recipe costing", "A till menu for each outlet, with modifiers, combos and costed recipes behind every dish."),
+    ("Reports that find leaks", "Sales, profit and costs, purchase analysis, wastage and leakage reports."),
+    ("SOPs in one place", "Rules, SOPs and contacts for every role, plus a channel for staff to suggest improvements."),
+    ("Built for each role", "Every role gets its own home screen and a step-by-step guide, in English or Bahasa Indonesia."),
+]
+POS_FEATURES = [
+    "Cash shifts, a safe and deposits, with an audit trail",
+    "Menu management with kitchen and bar stations, 86 and stock",
+    "Orders sent to the kitchen, with receipt and kitchen printers",
+    "Tables, reservations and a queue for walk-ins",
+    "Customers and order history",
+    "Payment methods, promos and cash rounding",
+]
+os_grid = "".join(f'<div class="reveal"><h3>{t}</h3><p>{d}</p></div>' for t, d in OS_FEATURES)
+pos_list = "".join(f"<li>{t}</li>" for t in POS_FEATURES)
+
+page("/basho-os/", "Basho OS & POS | White-Label Restaurant Software", "", f"""
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Basho OS & POS · Hospitality software</span>
+    <h1 style="font-size:clamp(48px,8vw,120px);max-width:14ch">The system we run our venues on. <span class="serif" style="font-family:var(--serif);font-weight:400;color:var(--hot)">Now yours.</span></h1>
+    <div class="split" style="margin-top:40px">
+      <p class="lede reveal">Basho OS and Basho POS run BEBOP, BRIQ and The Bluebell every day: the till, reservations, purchasing, costs and reporting across every outlet. We white-label both for other operators, and build custom software when you need something they don’t do.</p>
+      <div class="btn-row reveal"><a class="btn btn--hot" href="#collaborate">Ask about white label</a><a class="btn btn--line" href="#os">See what it does</a></div>
+    </div>
+    <figure class="shot reveal" style="margin-top:56px">{img("basho-os-home.jpg", "The Basho OS home screen across three outlets, with figures blurred", lazy=False, sizes="100vw")}</figure>
+    <p class="muted shot-cap">Basho OS home screen. Figures, names and other internal data are blurred in every screenshot on this page.</p>
+  </div>
+</section>
+
+<section class="section ink" id="os">
+  <div class="wrap">
+    <div class="sec-head"><span class="no"><b>01</b> / Basho OS</span></div>
+    <h2 class="reveal" style="font-size:clamp(32px,4vw,60px);max-width:20ch;margin-bottom:40px">Run the whole group, <span class="serif" style="font-family:var(--serif);font-weight:400;color:var(--hot)">not just the till.</span></h2>
+    <div class="feat-grid">{os_grid}</div>
+    <figure class="shot reveal" style="margin-top:48px">{img("basho-os-reservations.jpg", "Reservations in Basho OS across three outlets, with guest details blurred", sizes="100vw")}</figure>
+    <p class="muted shot-cap">Reservations across every outlet. Guest names and numbers are blurred.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split split--center">
+    <figure class="shot reveal">{img("basho-pos-home.jpg", "The Basho POS home screen", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
+    <div class="reveal">
+      <div class="sec-head" style="border:0;padding:0"><span class="no"><b>02</b> / Basho POS</span></div>
+      <h2 style="font-size:clamp(32px,4vw,56px)">A till that talks to <span class="serif" style="font-family:var(--serif);font-weight:400;color:var(--hot)">everything else.</span></h2>
+      <p>Basho POS runs service on the floor and feeds straight into Basho OS, so sales, stock and costs line up without anyone re-typing them.</p>
+      <ul class="ticks">{pos_list}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section ink">
+  <div class="wrap">
+    <div class="sec-head"><span class="no"><b>03</b> / Ways in</span></div>
+    <h2 class="skip">Ways to work with us on software</h2>
+    <div class="offer">
+      <div class="reveal"><span class="eyebrow">White label</span><h3>Basho OS</h3><p>The full back office under your name: your outlets, menus, roles and suppliers, set up and trained by the team that uses it every day.</p></div>
+      <div class="reveal feat" style="background:#f2ede4;border-color:#f2ede4;color:#15130f"><span class="eyebrow">White label</span><h3>Basho POS</h3><p style="color:#15130f">The till on its own or alongside Basho OS, set up with your menu, stations, printers and payment methods.</p></div>
+      <div class="reveal"><span class="eyebrow">Custom build</span><h3>Bespoke software</h3><p>Something neither does? We build custom tools for hospitality operators: dashboards, integrations and internal apps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><span class="no"><b>04</b> / How it works</span></div>
+    <ol class="steps">
+      <li><b>Demo</b><p>We walk you through Basho OS and POS on a call or over coffee in Senopati.</p></li>
+      <li><b>Set up</b><p>Your brand, outlets, menus, roles and suppliers, configured with you.</p></li>
+      <li><b>Train</b><p>Your team learns it from people who use it on their own floors every night.</p></li>
+      <li><b>Run</b><p>We stay on hand as you grow, and build what you need next.</p></li>
+    </ol>
+  </div>
+</section>
+""", image="/assets/img/basho-os-home.jpg", enquiry="Basho OS & POS (white label)",
+     schema=[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Basho OS",
+              "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+              "description": "Operating system and POS for restaurants and bars, available white-label.",
+              "publisher": {"@type": "Organization", "name": "Basho Projects", "url": DOMAIN}}])
 
 # ---------------------------------------------------------------- invest
 
@@ -2409,7 +2511,7 @@ main_inner = home.split('<main id="main">')[1].split("</main>")[0]
     .replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"'))
 
 pages = ["/", "/about/", "/team/", "/services/", "/invest/", "/contact/", "/our-projects/", "/bebop/", "/briq-bistro/",
-         "/brock-butchery/", "/the-bluebell/", "/the-bluebell/food/", "/the-bluebell/private-rooms/", "/the-bluebell/football/", "/the-bluebell/brunch/", "/briq-bistro/food/", "/briq-bistro/weekend/", "/briq-bistro/groups/", "/bebop/live-music/", "/bebop/kitchen/", "/bebop/trivia/", "/bebop/private-hire/", "/bubbleandsqueakmedia/", "/blog/"] + [f"/blog/{p['slug']}/" for p in POSTS]
+         "/brock-butchery/", "/the-bluebell/", "/the-bluebell/food/", "/the-bluebell/private-rooms/", "/the-bluebell/football/", "/the-bluebell/brunch/", "/briq-bistro/food/", "/briq-bistro/weekend/", "/briq-bistro/groups/", "/bebop/live-music/", "/bebop/kitchen/", "/bebop/trivia/", "/bebop/private-hire/", "/bubbleandsqueakmedia/", "/basho-os/", "/blog/"] + [f"/blog/{p['slug']}/" for p in POSTS]
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n" for p in pages) + "</urlset>\n")
