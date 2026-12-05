@@ -2167,7 +2167,7 @@ page("/services/", "Restaurant & Bar Consultants in Jakarta | F&B Concept, Launc
       <h2 style="font-size:clamp(32px,4vw,60px)">Run on the system <span class="serif" style="font-family:var(--serif);font-weight:400;color:var(--hot)">we run on.</span></h2>
       <p>Basho OS and Basho POS run our own venues every day, from the till and reservations to purchasing, costs and reporting. We white-label both for other operators, and build custom software when you need something they don’t do.</p>
       <div class="btn-row"><a class="btn btn--hot" href="/basho-os/">See Basho OS & POS</a></div></div>
-    <figure class="shot reveal">{img("basho-os-home.jpg", "The Basho OS home screen, with figures blurred", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
+    <figure class="shot reveal">{img("basho-os-signin.jpg", "The Basho OS home screen, with figures blurred", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
   </div>
 </section>
 
@@ -2309,7 +2309,7 @@ SOFTWARE_LD = {"@context": "https://schema.org", "@type": "SoftwareApplication",
 os_page("/basho-os/", "Basho OS & POS | White-Label Restaurant Software", f"""
 {os_hero("Basho OS & POS · Hospitality software", "The system we run our venues on.", "Now yours.",
          "Basho OS and Basho POS run BEBOP, BRIQ and The Bluebell every day: the till, reservations, purchasing, costs and reporting across every outlet. We white-label both for other operators, and build custom software when you need something they don’t do.",
-         "basho-os-home.jpg", "The Basho OS home screen across three outlets, with figures blurred")}
+         "basho-os-signin.jpg", "The Basho OS home screen across three outlets, with figures blurred")}
 <section class="section ink">
   <div class="wrap">
     <div class="sec-head"><span class="no"><b>01</b> / One system, three parts</span></div>
@@ -2341,13 +2341,13 @@ os_page("/basho-os/", "Basho OS & POS | White-Label Restaurant Software", f"""
     <div class="btn-row" style="margin-top:28px"><a class="btn" href="/basho-os/white-label/">How white label works</a></div>
   </div>
 </section>
-""", "basho-os-home.jpg", schema=[SOFTWARE_LD])
+""", "basho-os-signin.jpg", schema=[SOFTWARE_LD])
 
 # OS
 os_page("/basho-os/os/", "Basho OS | Restaurant Back Office Software", f"""
 {os_hero("Basho OS · Back office", "The back office for", "every outlet.",
          "One place for the whole group: what’s selling, what it costs, what’s owed, who needs to act and what’s stuck. Built for owners, finance, purchasing, inventory and outlet teams.",
-         "basho-os-home.jpg", "The Basho OS home dashboard, with figures blurred")}
+         "basho-os-signin.jpg", "The Basho OS home dashboard, with figures blurred")}
 {os_feature("dashboard", "01", "Home dashboard", "Every outlet", "on one screen.",
     "Open Basho OS and the day is already laid out: cash, revenue, costs and what’s owed, by outlet or for the whole group.",
     ["Cash, revenue, profit before payroll, payables and overdue bills", "Daily revenue by outlet, and the last six months side by side",
@@ -2356,7 +2356,7 @@ os_page("/basho-os/os/", "Basho OS | Restaurant Back Office Software", f"""
     "Every role has a queue: what needs me, what I’m waiting on, and what’s stuck in the team. Late and at-risk work rises to the top, so nothing quietly stalls.",
     ["Queues for finance, procurement, inventory, outlet supervisors, HR and CRM", "Stuck and at-risk work flagged, with nudge and snooze",
      "Quick-add tasks for yourself or a colleague", "Keyboard shortcuts for people who live in it"],
-    shot="basho-os-guide.jpg", alt="A role guide in Basho OS, with names and figures blurred", flip=True)}
+    shot="basho-os-menu.jpg", alt="A role guide in Basho OS, with names and figures blurred", flip=True)}
 {os_feature("purchasing", "03", "Purchasing", "From request", "to paid bill.",
     "Purchasing runs end to end in one place, so finance and the kitchen are working from the same numbers.",
     ["Purchase requests, approvals and purchase orders", "Deliveries received against the order, with shortfalls chased",
@@ -2368,12 +2368,12 @@ os_page("/basho-os/os/", "Basho OS | Restaurant Back Office Software", f"""
 {os_feature("reports", "05", "Reports", "Reports that", "find leaks.",
     "The reports answer the questions owners ask: what sold, what it cost, where purchasing drifted and where stock is leaking.",
     ["Overview and sales", "Profit and costs", "Purchase analysis", "Leakage and wastage", "Search any item, vendor, PO or screen with ⌘K"],
-    shot="basho-os-search.jpg", alt="Search across Basho OS, with figures blurred behind it", dark=True, flip=True)}
+    shot="basho-os-signin.jpg", alt="Search across Basho OS, with figures blurred behind it", dark=True, flip=True)}
 {os_feature("sops", "06", "SOPs & roles", "Everyone signs in", "as themselves.",
     "Each person gets their own login, a home screen for their role and a step-by-step guide. SOPs, rules and contacts live in the same place.",
     ["Personal sign-ins and role-based home screens", "Getting-started guides for each role", "SOPs, rules and contacts, plus a channel for improvement ideas",
      "English and Bahasa Indonesia"], shot="basho-os-signin.jpg", alt="The Basho OS sign-in screen", flip=True)}
-""", "basho-os-home.jpg", schema=[SOFTWARE_LD])
+""", "basho-os-signin.jpg", schema=[SOFTWARE_LD])
 
 # POS
 os_page("/basho-os/pos/", "Basho POS | Restaurant & Bar POS System", f"""
@@ -2443,10 +2443,10 @@ os_page("/basho-os/white-label/", "White-Label Restaurant Software | Basho OS & 
 </section>
 <section class="section ink">
   <div class="wrap">
-    {os_shot("basho-os-home.jpg", "The Basho OS home screen, with figures blurred")}
+    {os_shot("basho-os-signin.jpg", "The Basho OS home screen, with figures blurred")}
   </div>
 </section>
-""", "basho-os-home.jpg", schema=[SOFTWARE_LD])
+""", "basho-os-signin.jpg", schema=[SOFTWARE_LD])
 
 
 # ---------------------------------------------------------------- invest
