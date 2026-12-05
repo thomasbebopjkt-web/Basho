@@ -2354,17 +2354,20 @@ os_page("/basho-os/os/", "Basho OS | Restaurant Back Office Software", f"""
 {os_feature("tasks", "02", "Tasks & approvals", "Work that", "chases itself.",
     "Every role has a queue: what needs me, what I’m waiting on, and what’s stuck in the team. Late and at-risk work rises to the top, so nothing quietly stalls.",
     ["Queues for finance, procurement, inventory, outlet supervisors, HR and CRM", "Stuck and at-risk work flagged, with nudge and snooze",
-     "Quick-add tasks for yourself or a colleague", "Keyboard shortcuts for people who live in it"])}
+     "Quick-add tasks for yourself or a colleague", "Keyboard shortcuts for people who live in it"],
+    shot="basho-os-guide.jpg", alt="A role guide in Basho OS, with names and figures blurred", flip=True)}
 {os_feature("purchasing", "03", "Purchasing", "From request", "to paid bill.",
     "Purchasing runs end to end in one place, so finance and the kitchen are working from the same numbers.",
     ["Purchase requests, approvals and purchase orders", "Deliveries received against the order, with shortfalls chased",
      "Vendor invoices matched to deliveries", "Bills due, refunds and claims tracked to the end"], dark=True)}
 {os_feature("menu", "04", "Menu & costing", "One menu,", "properly costed.",
     "Each outlet keeps its own till menu, with modifiers and combos, and every dish sits on a costed recipe.",
-    ["Till menu per outlet, synced to the POS", "Modifiers and combos", "Recipes and costing behind every dish", "Food cost by month"])}
+    ["Till menu per outlet, synced to the POS", "Modifiers and combos", "Recipes and costing behind every dish", "Food cost by month"],
+    shot="basho-os-menu.jpg", alt="The till menu in Basho OS, with prices and food cost blurred")}
 {os_feature("reports", "05", "Reports", "Reports that", "find leaks.",
     "The reports answer the questions owners ask: what sold, what it cost, where purchasing drifted and where stock is leaking.",
-    ["Overview and sales", "Profit and costs", "Purchase analysis", "Leakage and wastage"], dark=True)}
+    ["Overview and sales", "Profit and costs", "Purchase analysis", "Leakage and wastage", "Search any item, vendor, PO or screen with ⌘K"],
+    shot="basho-os-search.jpg", alt="Search across Basho OS, with figures blurred behind it", dark=True, flip=True)}
 {os_feature("sops", "06", "SOPs & roles", "Everyone signs in", "as themselves.",
     "Each person gets their own login, a home screen for their role and a step-by-step guide. SOPs, rules and contacts live in the same place.",
     ["Personal sign-ins and role-based home screens", "Getting-started guides for each role", "SOPs, rules and contacts, plus a channel for improvement ideas",
@@ -2398,7 +2401,7 @@ os_page("/basho-os/reservations/", "Basho Reservations | Restaurant Booking Syst
          "basho-os-reservations.jpg", "Reservations across three outlets in Basho OS, with guest details blurred")}
 {os_feature("bookings", "01", "Bookings", "The night,", "laid out.",
     "See the day’s bookings as a list or a timeline, for one outlet or all of them, with status updated as guests arrive.",
-    ["List and timeline views", "Expected, seated, left and cancelled or no-show", "Table assigned on the booking, with notes", "Any date, or all upcoming"], dark=True)}
+    ["List and timeline views", "Expected, seated, left and cancelled or no-show", "Table assigned on the booking, with notes", "Online bookings from your own booking page"], dark=True)}
 {os_feature("waitlist", "02", "Waitlist", "Walk-ins without", "the chaos.",
     "A waitlist for walk-ins sits next to the bookings, and the POS has its own queue for the door.",
     ["Waitlist alongside bookings", "Queue on the POS for walk-ins", "Guests seated from the queue"])}
@@ -2407,8 +2410,8 @@ os_page("/basho-os/reservations/", "Basho Reservations | Restaurant Booking Syst
     ["Guest records built from bookings", "Search by name or phone", "Customers on the POS too"], dark=True)}
 {os_feature("tables", "04", "Table plans", "Set up once,", "used everywhere.",
     "Tables are set up per outlet with zones, seats and capacity ranges, and the same plan drives bookings and the POS floor.",
-    ["Tables by zone and area", "Seats and capacity range per table", "Notes such as smoking areas", "Shared with the POS floor plan"],
-    shot="basho-pos-floor.jpg", alt="A table plan on the Basho POS, with names and totals blurred", flip=True)}
+    ["Tables by zone and area, with seats and capacity ranges", "Choose which tables can be booked online", "Rules for which tables can be joined, so a party is never split across the room", "Shared with the POS floor plan"],
+    shot="basho-os-floorplan.jpg", alt="Managing tables in Basho OS", flip=True)}
 """, "basho-os-reservations.jpg", schema=[SOFTWARE_LD])
 
 # White label
