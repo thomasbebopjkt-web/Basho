@@ -2167,7 +2167,7 @@ page("/services/", "Restaurant & Bar Consultants in Jakarta | F&B Concept, Launc
       <h2 style="font-size:clamp(32px,4vw,60px)">Run on the system <span class="serif" style="font-family:var(--serif);font-weight:400;color:var(--hot)">we run on.</span></h2>
       <p>Basho OS and Basho POS run our own venues every day, from the till and reservations to purchasing, costs and reporting. We white-label both for other operators, and build custom software when you need something they don’t do.</p>
       <div class="btn-row"><a class="btn btn--hot" href="/basho-os/">See Basho OS & POS</a></div></div>
-    <figure class="shot reveal">{img("basho-os-signin.jpg", "The Basho OS home screen, with figures blurred", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
+    <figure class="shot reveal">{img("basho-os-tasks.jpg", "Basho OS, showing the tasks screen and the menu", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
   </div>
 </section>
 
@@ -2276,7 +2276,7 @@ def os_hero(eyebrow, h1, serif, lede, shot, alt, cta="Book a demo"):
 
 
 def os_shot(src, alt, cap="", lazy=True):
-    cap = cap or "Figures, names and other internal data are blurred."
+    cap = cap or "Screens shown without live trading data."
     return f"""<figure class="shot reveal" style="margin-top:48px">{img(src, alt, lazy=lazy, sizes="(max-width: 760px) 100vw, 1100px")}</figure>
     <p class="muted shot-cap">{cap}</p>"""
 
@@ -2294,6 +2294,11 @@ def os_feature(anchor, no, label, h2, serif, body, points, shot=None, alt="", da
 </section>"""
 
 
+def os_gallery(shots):
+    figs = "".join(f'<figure class="shot reveal">{img(s, a, sizes="(max-width: 760px) 100vw, 50vw")}</figure>' for s, a in shots)
+    return f'<div class="grid-2" style="gap:24px;margin-top:40px;align-items:start">{figs}</div>'
+
+
 def os_cards(cards):
     return '<div class="os-cards">' + "".join(
         f'<a class="reveal" href="{u}"><span class="eyebrow">{k}</span><h3>{t}</h3><p>{d}</p><span class="os-more">Explore {k} →</span></a>'
@@ -2308,46 +2313,63 @@ SOFTWARE_LD = {"@context": "https://schema.org", "@type": "SoftwareApplication",
 # Overview
 os_page("/basho-os/", "Basho OS & POS | White-Label Restaurant Software", f"""
 {os_hero("Basho OS & POS · Hospitality software", "The system we run our venues on.", "Now yours.",
-         "Basho OS and Basho POS run BEBOP, BRIQ and The Bluebell every day: the till, reservations, purchasing, costs and reporting across every outlet. We white-label both for other operators, and build custom software when you need something they don’t do.",
-         "basho-os-signin.jpg", "The Basho OS home screen across three outlets, with figures blurred")}
-<section class="section ink">
-  <div class="wrap">
-    <div class="sec-head"><span class="no"><b>01</b> / One system, three parts</span></div>
-    <h2 class="reveal" style="font-size:clamp(32px,4vw,60px);max-width:20ch;margin-bottom:40px">Run the whole group, <span class="serif">not just the till.</span></h2>
-    {os_cards([
-        ("OS", "The back office", "Every outlet on one screen, with tasks, purchasing, menus, costing and reports.", "/basho-os/os/"),
-        ("POS", "The till", "Shifts, tables, kitchen orders, printing, payments and cash, feeding straight into the OS.", "/basho-os/pos/"),
-        ("Reservations", "The book", "Bookings, a waitlist, guest records and table plans across every outlet.", "/basho-os/reservations/"),
-    ])}
-  </div>
-</section>
-<section class="section">
+         "Three parts, one system: Basho OS runs the back office, Basho POS runs the floor, and Reservations runs the book. They run BEBOP, BRIQ and The Bluebell every day, and we white-label all three for other operators.",
+         "basho-os-tasks.jpg", "Basho OS, showing the tasks screen and the menu")}
+
+<section class="section ink" id="os">
   <div class="wrap split split--center">
-    <figure class="shot reveal">{img("basho-pos-floor.jpg", "The Basho POS floor plan, with names and totals blurred", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
-    <div class="reveal"><div class="sec-head" style="border:0;padding:0"><span class="no"><b>02</b> / Built on the floor</span></div>
-      <h2 style="font-size:clamp(30px,3.6vw,52px)">Made by operators, <span class="serif">tested every night.</span></h2>
-      <p>We didn’t design Basho OS in a meeting room. It grew out of running three busy venues in Senopati, and every feature exists because a shift needed it.</p>
-      <div class="btn-row"><a class="btn btn--line" href="/basho-os/pos/#floor-plan">See the floor plan</a></div></div>
+    <div class="reveal"><div class="sec-head" style="border:0;padding:0"><span class="no"><b>01</b> / Basho OS</span></div>
+      <h2 style="font-size:clamp(30px,3.6vw,52px)">The back office for <span class="serif">every outlet.</span></h2>
+      <p>One place for the whole group: what needs doing, what’s been ordered, what it costs and where it’s leaking, with a queue for every role.</p>
+      <ul class="ticks"><li>Tasks and approvals for every role</li><li>Purchasing from request to paid bill</li><li>Till menus, modifiers and costed recipes</li><li>Reports on sales, costs, purchasing and leakage</li><li>SOPs, guides and a login for everyone</li></ul>
+      <div class="btn-row"><a class="btn" href="/basho-os/os/">Explore Basho OS</a></div></div>
+    <figure class="shot reveal">{img("basho-os-menu-picker.jpg", "The till menu in Basho OS, with a menu per outlet", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
   </div>
+  <div class="wrap">{os_gallery([("basho-os-floorplan.jpg", "Managing tables in Basho OS"), ("basho-os-signin.jpg", "The Basho OS sign-in screen")])}</div>
 </section>
-<section class="section ink">
+
+<section class="section" id="pos">
+  <div class="wrap split split--center">
+    <figure class="shot reveal">{img("basho-pos-home.jpg", "The Basho POS home screen", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
+    <div class="reveal"><div class="sec-head" style="border:0;padding:0"><span class="no"><b>02</b> / Basho POS</span></div>
+      <h2 style="font-size:clamp(30px,3.6vw,52px)">A till that talks to <span class="serif">everything else.</span></h2>
+      <p>Basho POS runs service on the floor and feeds straight into Basho OS, so sales, stock and costs line up without anyone re-typing them.</p>
+      <ul class="ticks"><li>Shifts, menu, stations and 86</li><li>A live floor plan with tabs on every table</li><li>Orders to the kitchen, with receipt and chit printers</li><li>Payments, promos, the safe and an audit trail</li></ul>
+      <div class="btn-row"><a class="btn btn--hot" href="/basho-os/pos/">Explore Basho POS</a></div></div>
+  </div>
+  <div class="wrap">{os_gallery([("basho-pos-floor.jpg", "The Basho POS floor plan, with names and totals blurred")])}</div>
+</section>
+
+<section class="section ink" id="reservations">
+  <div class="wrap split split--center">
+    <div class="reveal"><div class="sec-head" style="border:0;padding:0"><span class="no"><b>03</b> / Reservations</span></div>
+      <h2 style="font-size:clamp(30px,3.6vw,52px)">Every booking, <span class="serif">every outlet.</span></h2>
+      <p>Bookings, walk-ins and guests across the group, shown on the same floor plan your team uses on the night.</p>
+      <ul class="ticks"><li>Floor, list and timeline views</li><li>Online bookings from your own booking page</li><li>A waitlist for walk-ins</li><li>Guest records and table plans per outlet</li></ul>
+      <div class="btn-row"><a class="btn" href="/basho-os/reservations/">Explore Reservations</a></div></div>
+    <figure class="shot reveal">{img("basho-res-floor.jpg", "The reservations floor view in Basho OS on an empty evening", sizes="(max-width: 760px) 100vw, 50vw")}</figure>
+  </div>
+  <div class="wrap">{os_gallery([("basho-res-timeline.jpg", "The reservations timeline in Basho OS")])}</div>
+</section>
+
+<section class="section">
   <div class="wrap">
-    <div class="sec-head"><span class="no"><b>03</b> / Ways in</span></div>
+    <div class="sec-head"><span class="no"><b>04</b> / White label</span></div>
     <div class="offer">
       <div class="reveal"><span class="eyebrow">White label</span><h3>Basho OS</h3><p>The full back office under your name, set up and trained by the team that uses it every day.</p></div>
-      <div class="reveal feat" style="background:#f2ede4;border-color:#f2ede4;color:#15130f"><span class="eyebrow">White label</span><h3>Basho POS</h3><p style="color:#15130f">The till on its own or alongside Basho OS, set up with your menu, stations, printers and payments.</p></div>
-      <div class="reveal"><span class="eyebrow">Custom build</span><h3>Bespoke software</h3><p>Something neither does? We build custom tools for hospitality operators.</p></div>
+      <div class="reveal feat"><span class="eyebrow">White label</span><h3>Basho POS</h3><p>The till on its own or alongside Basho OS, set up with your menu, stations, printers and payments.</p></div>
+      <div class="reveal"><span class="eyebrow">Custom build</span><h3>Bespoke software</h3><p>Something none of them does? We build custom tools for hospitality operators.</p></div>
     </div>
     <div class="btn-row" style="margin-top:28px"><a class="btn" href="/basho-os/white-label/">How white label works</a></div>
   </div>
 </section>
-""", "basho-os-signin.jpg", schema=[SOFTWARE_LD])
+""", "basho-os-tasks.jpg", schema=[SOFTWARE_LD])
 
 # OS
 os_page("/basho-os/os/", "Basho OS | Restaurant Back Office Software", f"""
 {os_hero("Basho OS · Back office", "The back office for", "every outlet.",
          "One place for the whole group: what’s selling, what it costs, what’s owed, who needs to act and what’s stuck. Built for owners, finance, purchasing, inventory and outlet teams.",
-         "basho-os-signin.jpg", "The Basho OS home dashboard, with figures blurred")}
+         "basho-os-tasks.jpg", "The tasks screen in Basho OS")}
 {os_feature("dashboard", "01", "Home dashboard", "Every outlet", "on one screen.",
     "Open Basho OS and the day is already laid out: cash, revenue, costs and what’s owed, by outlet or for the whole group.",
     ["Cash, revenue, profit before payroll, payables and overdue bills", "Daily revenue by outlet, and the last six months side by side",
@@ -2356,7 +2378,7 @@ os_page("/basho-os/os/", "Basho OS | Restaurant Back Office Software", f"""
     "Every role has a queue: what needs me, what I’m waiting on, and what’s stuck in the team. Late and at-risk work rises to the top, so nothing quietly stalls.",
     ["Queues for finance, procurement, inventory, outlet supervisors, HR and CRM", "Stuck and at-risk work flagged, with nudge and snooze",
      "Quick-add tasks for yourself or a colleague", "Keyboard shortcuts for people who live in it"],
-    shot="basho-os-menu.jpg", alt="A role guide in Basho OS, with names and figures blurred", flip=True)}
+)}
 {os_feature("purchasing", "03", "Purchasing", "From request", "to paid bill.",
     "Purchasing runs end to end in one place, so finance and the kitchen are working from the same numbers.",
     ["Purchase requests, approvals and purchase orders", "Deliveries received against the order, with shortfalls chased",
@@ -2364,16 +2386,16 @@ os_page("/basho-os/os/", "Basho OS | Restaurant Back Office Software", f"""
 {os_feature("menu", "04", "Menu & costing", "One menu,", "properly costed.",
     "Each outlet keeps its own till menu, with modifiers and combos, and every dish sits on a costed recipe.",
     ["Till menu per outlet, synced to the POS", "Modifiers and combos", "Recipes and costing behind every dish", "Food cost by month"],
-    shot="basho-os-menu.jpg", alt="The till menu in Basho OS, with prices and food cost blurred")}
+    shot="basho-os-menu-picker.jpg", alt="The till menu in Basho OS, with a menu per outlet")}
 {os_feature("reports", "05", "Reports", "Reports that", "find leaks.",
     "The reports answer the questions owners ask: what sold, what it cost, where purchasing drifted and where stock is leaking.",
     ["Overview and sales", "Profit and costs", "Purchase analysis", "Leakage and wastage", "Search any item, vendor, PO or screen with ⌘K"],
-    shot="basho-os-signin.jpg", alt="Search across Basho OS, with figures blurred behind it", dark=True, flip=True)}
+ dark=True)}
 {os_feature("sops", "06", "SOPs & roles", "Everyone signs in", "as themselves.",
     "Each person gets their own login, a home screen for their role and a step-by-step guide. SOPs, rules and contacts live in the same place.",
     ["Personal sign-ins and role-based home screens", "Getting-started guides for each role", "SOPs, rules and contacts, plus a channel for improvement ideas",
      "English and Bahasa Indonesia"], shot="basho-os-signin.jpg", alt="The Basho OS sign-in screen", flip=True)}
-""", "basho-os-signin.jpg", schema=[SOFTWARE_LD])
+""", "basho-os-tasks.jpg", schema=[SOFTWARE_LD])
 
 # POS
 os_page("/basho-os/pos/", "Basho POS | Restaurant & Bar POS System", f"""
@@ -2399,10 +2421,11 @@ os_page("/basho-os/pos/", "Basho POS | Restaurant & Bar POS System", f"""
 os_page("/basho-os/reservations/", "Basho Reservations | Restaurant Booking System", f"""
 {os_hero("Reservations · Front of house", "Every booking,", "every outlet.",
          "Bookings, walk-ins and guests across the group in one place, and connected to the floor plan your team already uses.",
-         "basho-os-reservations.jpg", "Reservations across three outlets in Basho OS, with guest details blurred")}
+         "basho-res-floor.jpg", "The reservations floor view in Basho OS on an empty evening")}
 {os_feature("bookings", "01", "Bookings", "The night,", "laid out.",
     "See the day’s bookings as a list or a timeline, for one outlet or all of them, with status updated as guests arrive.",
-    ["List and timeline views", "Expected, seated, left and cancelled or no-show", "Table assigned on the booking, with notes", "Online bookings from your own booking page"], dark=True)}
+    ["Floor, list and timeline views", "Expected, seated, left and cancelled or no-show", "Table assigned on the booking, with notes", "Online bookings from your own booking page"],
+    shot="basho-res-timeline.jpg", alt="The reservations timeline in Basho OS", dark=True, flip=True)}
 {os_feature("waitlist", "02", "Waitlist", "Walk-ins without", "the chaos.",
     "A waitlist for walk-ins sits next to the bookings, and the POS has its own queue for the door.",
     ["Waitlist alongside bookings", "Queue on the POS for walk-ins", "Guests seated from the queue"])}
@@ -2413,7 +2436,7 @@ os_page("/basho-os/reservations/", "Basho Reservations | Restaurant Booking Syst
     "Tables are set up per outlet with zones, seats and capacity ranges, and the same plan drives bookings and the POS floor.",
     ["Tables by zone and area, with seats and capacity ranges", "Choose which tables can be booked online", "Rules for which tables can be joined, so a party is never split across the room", "Shared with the POS floor plan"],
     shot="basho-os-floorplan.jpg", alt="Managing tables in Basho OS", flip=True)}
-""", "basho-os-reservations.jpg", schema=[SOFTWARE_LD])
+""", "basho-res-floor.jpg", schema=[SOFTWARE_LD])
 
 # White label
 os_page("/basho-os/white-label/", "White-Label Restaurant Software | Basho OS & POS", f"""
@@ -2443,10 +2466,10 @@ os_page("/basho-os/white-label/", "White-Label Restaurant Software | Basho OS & 
 </section>
 <section class="section ink">
   <div class="wrap">
-    {os_shot("basho-os-signin.jpg", "The Basho OS home screen, with figures blurred")}
+    {os_gallery([("basho-os-tasks.jpg", "The tasks screen in Basho OS"), ("basho-res-floor.jpg", "The reservations floor view in Basho OS")])}
   </div>
 </section>
-""", "basho-os-signin.jpg", schema=[SOFTWARE_LD])
+""", "basho-os-tasks.jpg", schema=[SOFTWARE_LD])
 
 
 # ---------------------------------------------------------------- invest
