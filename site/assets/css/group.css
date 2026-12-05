@@ -249,3 +249,38 @@ body.g .sec-head .no b { color: inherit; text-decoration: underline; text-underl
 .feat-grid h3 { font-size: 20px; margin: 0 0 8px; }
 .feat-grid p { margin: 0; }
 @media (max-width: 760px) { .feat-grid { grid-template-columns: 1fr; } }
+
+/* Basho OS product site: its own dark nav bar with dropdowns */
+body.g .site-header.os-header, .os-header { background: #1f1c17; color: #f2ede4; }
+.os-header .wrap { gap: 24px; }
+.os-logo { color: #f2ede4; text-decoration: none; font-family: var(--head); font-size: 22px; letter-spacing: .02em; white-space: nowrap; }
+.os-logo b { font-weight: 700; }
+.os-logo span { display: block; font-family: var(--body); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #a8a196; margin-top: 2px; }
+.os-header .nav { gap: 26px; }
+.os-header .nav > a, .os-header .nav-drop > button { color: #f2ede4; }
+.os-header .nav .os-back { color: #a8a196; font-size: 14px; }
+.os-header .nav .btn { background: #f2ede4; border-color: #f2ede4; color: #1f1c17; }
+.os-header .nav-drop ul { background: #f2ede4; color: #1f1c17; min-width: 300px; border-radius: 8px; }
+.os-header .nav-drop ul a { color: #1f1c17; padding: 10px 20px; }
+.os-header .nav-drop ul a b { display: block; font-weight: 600; font-size: 15px; }
+.os-header .nav-drop ul a span { display: block; font-size: 13px; color: #6f685d; margin-top: 2px; }
+.os-header .nav-drop ul a:hover { background: #e6dfd2; }
+.os-header .menu-toggle span, .os-header .menu-toggle span::before, .os-header .menu-toggle span::after { background: #f2ede4; }
+.menu-open .os-header .menu-toggle span { background: transparent; }
+.os .os-hero h1 { font-size: clamp(44px, 7vw, 108px); max-width: 15ch; }
+.os .os-hero h1 .serif, .os h2 .serif { font-family: var(--serif); font-weight: 400; color: var(--hot); }
+.os-narrow { max-width: 760px; }
+.os-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.os-cards a { display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid rgba(242,237,228,.18); border-radius: 8px; text-decoration: none; color: inherit; transition: background .2s; }
+.os-cards a:hover { background: rgba(242,237,228,.06); }
+.os-cards h3 { margin: 0; font-size: 26px; }
+.os-cards p { margin: 0; color: #b9b2a6; }
+.os-more { margin-top: auto; font-size: 14px; }
+@media (max-width: 900px) {
+  .os-header .nav { background: #1f1c17; }
+  .os-header .nav-drop ul { background: none; color: #f2ede4; min-width: 0; }
+  .os-header .nav-drop ul a { color: #f2ede4; padding: 6px 0; }
+  .os-header .nav-drop ul a span { color: #a8a196; }
+  .os-header .nav-drop ul a:hover { background: none; }
+  .os-cards { grid-template-columns: 1fr; }
+}
