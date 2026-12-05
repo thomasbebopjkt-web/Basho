@@ -128,6 +128,7 @@ def header():
         <ul><li><a href="/our-projects/">All venues</a></li>{drop}</ul>
       </div>
       <a href="/services/">Services</a>
+      <a href="/basho-os/">Basho OS</a>
       <a href="/invest/">Invest</a>
       <a href="/about/">About</a>
       <a href="/team/">Team</a>
