@@ -6,10 +6,11 @@ const FORM_TO = "laskarbebop@gmail.com";
 const FORM_CC = "thomasbebopjakarta@gmail.com";
 // Web3Forms access keys (web3forms.com), one per inbox. When set, these are used
 // instead of FormSubmit; each key delivers to the email it was created for.
-// Every submission is sent through both forms, so each lead reaches both inboxes.
+// Every submission is sent through each form, so each lead reaches every inbox below.
 const WEB3FORMS_KEYS = [
   "406b0a11-d901-44cc-8a6e-754614f54aaa", // form "bashoprojects.com" → thomasbebopjkt@gmail.com
   "d9019d5d-1b7f-4b34-87a4-36c5b986a880", // form "bashoprojects.com (copy 2)" → bashoprojects@gmail.com
+  "67722454-1a51-4e12-8f64-fe20f199fb14", // form "bashoprojects.com (laskar)" → laskarbebop@gmail.com
 ];
 const FORM_ENDPOINT = WEB3FORMS_KEYS.length || FORM_TO ? "on" : "";
 const WHATSAPP_NUMBER = document.body.dataset.wa || "628214401216"; // venue pages set data-wa; elsewhere The Bluebell
