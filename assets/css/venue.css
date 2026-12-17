@@ -185,4 +185,6 @@ img { height: auto; }
 @media (min-width: 901px) {
   .promos > .promo:nth-child(3):nth-last-child(2), .promos > .promo:nth-child(4):last-child { grid-column: span 6; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .promos > .promo:nth-child(3):nth-last-child(2) .promo__ph { aspect-ratio: 16 / 9; min-height: 0; }
+  /* Five promos: the third stays wide and the last two share a row */
+  .promos > .promo:nth-child(4):nth-last-child(2), .promos > .promo:nth-child(5):last-child { grid-column: span 6; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
 }
