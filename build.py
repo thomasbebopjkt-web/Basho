@@ -1081,6 +1081,17 @@ page("/the-bluebell/food/", "British Food in Senopati | The Bluebell Public Hous
 </div>
 <section class="section">
   <div class="wrap split split--center">
+    <div class="media media--tall reveal">{img("bluebell-christmas-roast.jpg", "Christmas dinner at The Bluebell: roast beef, beef in a blanket and sticky toffee pudding")}</div>
+    <div class="reveal">
+      <span class="eyebrow">This Christmas · 350K++</span>
+      <h2>Christmas <span class="serif">dinner.</span></h2>
+      <p>Roast beef with beef in a blanket, Yorkshire pudding and all the trimmings, then sticky toffee pudding to finish.</p>
+      <div class="btn-row"><a class="btn" href="{v["book"]}" target="_blank" rel="noopener">Book Christmas dinner</a><a class="btn btn--ghost" href="/blog/christmas-dinner-at-the-bluebell-senopati/">More on Christmas dinner</a></div>
+    </div>
+  </div>
+</section>
+<section class="section" style="border-top:1px solid var(--vline)">
+  <div class="wrap split split--center">
     <div class="media media--tall reveal">{img("roast-beef.jpg", "Sunday roast beef with Yorkshire pudding at The Bluebell")}</div>
     <div class="reveal">
       <span class="eyebrow">Every Sunday</span>
@@ -1593,6 +1604,36 @@ BB = VENUES["the-bluebell"]
 BE = VENUES["bebop"]
 BQ = VENUES["briq-bistro"]
 NEW_POSTS = [
+    {
+        "slug": "christmas-dinner-at-the-bluebell-senopati",
+        "venue": "the-bluebell",
+        "title": "Christmas Dinner at The Bluebell: Roast Beef, Beef in a Blanket and Sticky Toffee Pudding, 350K++",
+        "seo_title": "Christmas Dinner in Senopati, 350K++ | The Bluebell",
+        "seo_desc": "Roast beef with beef in a blanket, sticky toffee pudding and a soft drink, 350K++ at The Bluebell, Senopati.",
+        "date": "17 December 2026", "iso": "2026-12-17",
+        "standfirst": "Roast beef with beef in a blanket and all the trimmings, then sticky toffee pudding and a soft drink of your choice, for 350K++.",
+        "cover": "bluebell-christmas-roast.jpg",
+        "body": f"""<figure>{img("bluebell-christmas-roast.jpg", "Christmas dinner at The Bluebell: roast beef, beef in a blanket, Yorkshire pudding and sticky toffee pudding")}</figure>
+<p><strong>Jakarta, 17 December 2026</strong> — It’s a jolly season at The Bluebell. Our Christmas dinner brings a proper British roast to Senopati, a short walk from SCBD, with a festive twist and a pudding to finish, for 350K++.</p>
+<h2>What you get</h2>
+<ul class="ticks">
+  <li><strong>Roast beef</strong> with <strong>beef in a blanket</strong>, Yorkshire pudding and gravy</li>
+  <li><strong>The trimmings:</strong> roast potatoes, roast carrots and cauliflower cheese</li>
+  <li><strong>Sticky toffee pudding</strong> to finish</li>
+  <li><strong>A soft drink</strong> of your choice</li>
+</ul>
+<p>All of it comes to <strong>350K++</strong>.</p>
+<figure>{img("bluebell-christmas-dinner.jpg", "Christmas Dinner at The Bluebell poster, 350K++")}</figure>
+<h2>Book your table</h2>
+<p>Christmas books up fast, so message us on WhatsApp with the day, the time and how many of you, and we’ll hold a table. Bringing a bigger group? Our <a href="/the-bluebell/private-rooms/">private rooms</a> seat up to twelve.</p>
+<p>After Christmas, the <a href="/blog/sunday-roast-at-the-bluebell-jakarta/">Sunday roast</a> carries on every week.</p>
+<div class="box">
+<h3 class="h4">The Bluebell Public House</h3>
+<p>{BB["address"]}<br>Open {BB["hours_text"]}<br>Instagram: <a href="{BB["instagram"]}" target="_blank" rel="noopener">{BB["ig_handle"]}</a><br>Bookings: <a href="{BB["book"]}" target="_blank" rel="noopener">WhatsApp us</a></p>
+<p lang="id">Makan malam Natal di The Bluebell, Senopati: roast beef dengan beef in a blanket, sticky toffee pudding dan soft drink, 350K++. Reservasi lewat WhatsApp.</p>
+</div>
+<p><a class="btn" href="{BB["book"]}" target="_blank" rel="noopener">Book Christmas dinner</a></p>""",
+    },
     {
         "slug": "christmas-date-package-at-briq-bistro",
         "venue": "briq-bistro",

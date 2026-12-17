@@ -76,13 +76,21 @@
   ],
   "the-bluebell": [
     {
+      "kicker": "This Christmas · 350K++",
+      "title": "Christmas dinner",
+      "text": "Roast beef with beef in a blanket and all the trimmings, sticky toffee pudding and a soft drink of your choice, for 350K++. <a href=\"/blog/christmas-dinner-at-the-bluebell-senopati/\">See the menu</a>.",
+      "cta": "Book Christmas dinner",
+      "url": "https://wa.me/628214401216",
+      "image": "bluebell-christmas-roast.jpg",
+      "feature": true
+    },
+    {
       "kicker": "Every Sunday",
       "title": "The Sunday Roast",
       "text": "Roast beef 275K, roast chicken 200K or nut roast 150K (++), with Yorkshire pudding and all the trimmings. Pets welcome.",
       "cta": "Book your roast",
       "url": "https://wa.me/628214401216",
-      "image": "roast-beef.jpg",
-      "feature": true
+      "image": "roast-beef.jpg"
     },
     {
       "kicker": "Every Friday · 7–8pm",
