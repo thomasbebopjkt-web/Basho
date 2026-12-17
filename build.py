@@ -1083,7 +1083,7 @@ page("/the-bluebell/food/", "British Food in Senopati | The Bluebell Public Hous
   <div class="wrap split split--center">
     <div class="media media--tall reveal">{img("bluebell-christmas-roast.jpg", "Christmas dinner at The Bluebell: roast beef, beef in a blanket and sticky toffee pudding")}</div>
     <div class="reveal">
-      <span class="eyebrow">This Christmas · 350K++</span>
+      <span class="eyebrow">Until 31 December · 350K++</span>
       <h2>Christmas <span class="serif">dinner.</span></h2>
       <p>Roast beef with beef in a blanket, Yorkshire pudding and all the trimmings, then sticky toffee pudding to finish.</p>
       <div class="btn-row"><a class="btn" href="{v["book"]}" target="_blank" rel="noopener">Book Christmas dinner</a><a class="btn btn--ghost" href="/blog/christmas-dinner-at-the-bluebell-senopati/">More on Christmas dinner</a></div>
@@ -1611,10 +1611,10 @@ NEW_POSTS = [
         "seo_title": "Christmas Dinner in Senopati, 350K++ | The Bluebell",
         "seo_desc": "Roast beef with beef in a blanket, sticky toffee pudding and a soft drink, 350K++ at The Bluebell, Senopati.",
         "date": "17 December 2026", "iso": "2026-12-17",
-        "standfirst": "Roast beef with beef in a blanket and all the trimmings, then sticky toffee pudding and a soft drink of your choice, for 350K++.",
+        "standfirst": "Roast beef with beef in a blanket and all the trimmings, then sticky toffee pudding and a soft drink of your choice, for 350K++, until 31 December.",
         "cover": "bluebell-christmas-roast.jpg",
         "body": f"""<figure>{img("bluebell-christmas-roast.jpg", "Christmas dinner at The Bluebell: roast beef, beef in a blanket, Yorkshire pudding and sticky toffee pudding")}</figure>
-<p><strong>Jakarta, 17 December 2026</strong> — It’s a jolly season at The Bluebell. Our Christmas dinner brings a proper British roast to Senopati, a short walk from SCBD, with a festive twist and a pudding to finish, for 350K++.</p>
+<p><strong>Jakarta, 17 December 2026</strong> — It’s a jolly season at The Bluebell. Our Christmas dinner brings a proper British roast to Senopati, a short walk from SCBD, with a festive twist and a pudding to finish, for 350K++. It’s on until 31 December.</p>
 <h2>What you get</h2>
 <ul class="ticks">
   <li><strong>Roast beef</strong> with <strong>beef in a blanket</strong>, Yorkshire pudding and gravy</li>

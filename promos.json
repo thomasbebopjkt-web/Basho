@@ -76,13 +76,14 @@
   ],
   "the-bluebell": [
     {
-      "kicker": "This Christmas · 350K++",
+      "kicker": "Until 31 December · 350K++",
       "title": "Christmas dinner",
       "text": "Roast beef with beef in a blanket and all the trimmings, sticky toffee pudding and a soft drink of your choice, for 350K++. <a href=\"/blog/christmas-dinner-at-the-bluebell-senopati/\">See the menu</a>.",
       "cta": "Book Christmas dinner",
       "url": "https://wa.me/628214401216",
       "image": "bluebell-christmas-roast.jpg",
-      "feature": true
+      "feature": true,
+      "until": "2026-12-31"
     },
     {
       "kicker": "Every Sunday",
