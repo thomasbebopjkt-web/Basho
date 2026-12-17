@@ -19,12 +19,12 @@
       "image": "jazz-1.jpg"
     },
     {
-      "kicker": "Just happened",
-      "title": "Halloween Week recap",
-      "text": "Six nights of jazz, trivia, karaoke and Booty Groove. Thank you for dancing beneath the shadows.",
-      "cta": "Read the recap",
-      "url": "/blog/halloween-week-at-bebop-senopati/",
-      "image": "halloween-2.jpg"
+      "kicker": "Every night · all night",
+      "title": "BEBOP fried chicken is back",
+      "text": "Our fried chicken is back for December: crisp, glazed and served in a bucket for the table. <a href=\"/blog/bebop-fried-chicken-is-back/\">Read more</a>.",
+      "cta": "Book a table",
+      "url": "https://wa.me/628132229293",
+      "image": "bebop-fried-chicken.jpg"
     }
   ],
   "briq-bistro": [
@@ -36,6 +36,15 @@
       "url": "https://wa.me/6285286147342",
       "image": "pasta-rigatoni.jpg",
       "feature": true
+    },
+    {
+      "kicker": "Every day until 31 Dec",
+      "title": "Christmas Date Package",
+      "text": "Roast beef, half a roast chicken, mash, Caesar salad and a mocktail or soft drink each, for 700K++ for two. <a href=\"/blog/christmas-date-package-at-briq-bistro/\">See what’s included</a>.",
+      "cta": "Book your Christmas table",
+      "url": "https://wa.me/6285286147342",
+      "image": "briq-christmas-date-package.jpg",
+      "until": "2026-12-31"
     },
     {
       "kicker": "Every day, all night",
@@ -74,6 +83,14 @@
       "url": "https://wa.me/628214401216",
       "image": "roast-beef.jpg",
       "feature": true
+    },
+    {
+      "kicker": "Every Friday · 7–8pm",
+      "title": "Friday Beers",
+      "text": "All kinds of beer, 50K++ a pint, every Friday from 7pm to 8pm. <a href=\"/blog/friday-beers-at-the-bluebell-senopati/\">More on Friday Beers</a>.",
+      "cta": "Book for Friday",
+      "url": "https://wa.me/628214401216",
+      "image": "bluebell-friday-beers.jpg"
     },
     {
       "kicker": "Every weekend",

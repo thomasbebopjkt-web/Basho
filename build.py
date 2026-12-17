@@ -568,7 +568,7 @@ PROMOS = json.loads((Path(__file__).parent / "promos.json").read_text())
 
 def promos_html(key):
     """'Now on' promo cards from promos.json. Expired ones (past 'until') are hidden by site.js too."""
-    items = PROMOS.get(key, [])
+    items = [p for p in PROMOS.get(key, []) if not p.get("until") or p["until"] >= TODAY.isoformat()]
     if not items:
         return ""
     cards = []
@@ -1430,6 +1430,9 @@ BEBOP_FOOD = [
     ("On the side", [
         ("Nori French fries", "Triple-cooked, julienne-cut fries with Japanese seasoning and nori."),
     ]),
+    ("Back for December", [
+        ("BEBOP fried chicken", "Crisp, glazed and finished with sesame, served in a bucket for the table. Every night, all night."),
+    ]),
 ]
 
 v = VENUES["bebop"]
@@ -1590,6 +1593,87 @@ BB = VENUES["the-bluebell"]
 BE = VENUES["bebop"]
 BQ = VENUES["briq-bistro"]
 NEW_POSTS = [
+    {
+        "slug": "christmas-date-package-at-briq-bistro",
+        "venue": "briq-bistro",
+        "title": "Christmas at BRIQ: A Festive Date Package for Two in Senopati, 700K++",
+        "seo_title": "Christmas Date Package for Two | BRIQ Bistro, Senopati",
+        "seo_desc": "Roast beef, half roast chicken and all the trimmings for two at BRIQ Bistro, Senopati. 700K++, every day until 31 December.",
+        "date": "17 December 2026", "iso": "2026-12-17",
+        "standfirst": "Roast beef, half a roast chicken and all the trimmings, for two, every day until 31 December.",
+        "cover": "briq-christmas-date-package.jpg",
+        "body": f"""<figure>{img("briq-christmas-date-package.jpg", "BRIQ Bistro's Christmas Date Package for two, 700K++")}</figure>
+<p><strong>Jakarta, 17 December 2026</strong> — Christmas is coming to BRIQ Bistro. Our Christmas Date Package is a festive feast for two in Senopati: two roasts, all the trimmings and a drink each, for 700K++. It runs every day until 31 December.</p>
+<h2>What’s on the table</h2>
+<ul class="ticks">
+  <li><strong>Roast beef (200g)</strong> with cranberry sauce</li>
+  <li><strong>Half roast chicken (500g)</strong> with an orange and honey glaze</li>
+  <li><strong>Mashed potatoes</strong> and a <strong>Caesar salad</strong> to share</li>
+  <li><strong>A drink each:</strong> a mocktail (Passion de Coco or So Sweet) or a soft drink (Sprite or Coke Zero)</li>
+</ul>
+<p>All of it comes to <strong>700K++ for two</strong>.</p>
+<h2>When to come</h2>
+<p>The package is on every day until 31 December. From Monday to Friday BRIQ opens for dinner from 17:00, and at weekends we are open all day, from 10:00 to 22:00, so a long Christmas lunch works too.</p>
+<p>Not in a festive mood? BRIQ is still the <a href="/blog/steak-frites-in-jakarta-at-briq-bistro/">home of the steak frites</a>, and the everyday date package of two ribeye steaks with fries is on all night for 495K++.</p>
+<div class="box">
+<h3 class="h4">BRIQ Bistro</h3>
+<p>{BQ["address"]}<br>Dinner Monday to Friday from 17:00 · All day at weekends, 10:00–22:00<br><a href="{BQ["book"]}" target="_blank" rel="noopener">Book on WhatsApp</a> · <a href="{BQ["instagram"]}" target="_blank" rel="noopener">{BQ["ig_handle"]}</a></p>
+<p lang="id">Paket makan malam Natal untuk berdua di Senopati, 700K++, setiap hari sampai 31 Desember. Reservasi meja lewat WhatsApp.</p>
+</div>
+<p><a class="btn" href="{BQ["book"]}" target="_blank" rel="noopener">Book your Christmas table</a></p>""",
+    },
+    {
+        # Alcohol promo: keep it away from the ad-safe posts in this list, because each post links to its
+        # neighbours by title (the steak frites, Sunday roast and pasta posts are Google Ads landing pages).
+        "slug": "friday-beers-at-the-bluebell-senopati",
+        "venue": "the-bluebell",
+        "title": "Friday Beers at The Bluebell: Any Pint for 50K++, 7 to 8pm",
+        "seo_title": "Friday Beers: 50K++ Pints | The Bluebell, Senopati",
+        "seo_desc": "Every Friday from 19:00 to 20:00, any beer is 50K++ a pint at The Bluebell Public House, Senopati.",
+        "date": "17 December 2026", "iso": "2026-12-17",
+        "standfirst": "Start the weekend properly: every beer on tap or in the fridge is 50K++ a pint, from 7 to 8pm every Friday.",
+        "cover": "bluebell-friday-beers.jpg",
+        "body": f"""<figure>{img("bluebell-friday-beers.jpg", "Friday Beers at The Bluebell, 50K++ per pint")}</figure>
+<p><strong>Jakarta, 17 December 2026</strong> — Fridays at The Bluebell now start with Friday Beers. From 7pm to 8pm, every kind of beer we pour is 50K++ a pint. Finish work, walk over from SCBD, and let the weekend begin.</p>
+<h2>How it works</h2>
+<ul class="ticks">
+  <li><strong>When:</strong> every Friday, 19:00 to 20:00</li>
+  <li><strong>What:</strong> all kinds of beer</li>
+  <li><strong>How much:</strong> 50K++ a pint</li>
+</ul>
+<h2>Stay for the evening</h2>
+<p>The kitchen is open all night for fish and chips, proper pies and the rest of our British classics, and on Fridays we stay open until 02:00. Coming with a group? Message us to hold a table before the rush.</p>
+<p>Back on Sunday? That’s when the <a href="/blog/sunday-roast-at-the-bluebell-jakarta/">Sunday roast</a> is on.</p>
+<div class="box">
+<h3 class="h4">The Bluebell Public House</h3>
+<p>{BB["address"]}<br>Open {BB["hours_text"]}<br>Instagram: <a href="{BB["instagram"]}" target="_blank" rel="noopener">{BB["ig_handle"]}</a><br>Bookings: <a href="{BB["book"]}" target="_blank" rel="noopener">WhatsApp us</a></p>
+<p lang="id">Friday Beers di The Bluebell, Senopati: semua bir 50K++ per pint, setiap Jumat pukul 19.00–20.00.</p>
+</div>
+<p><a class="btn" href="{BB["book"]}" target="_blank" rel="noopener">Book a table for Friday</a></p>""",
+    },
+    {
+        "slug": "bebop-fried-chicken-is-back",
+        "venue": "bebop",
+        "title": "BEBOP Fried Chicken Is Back: Every Night, All Night in Senopati",
+        "seo_title": "BEBOP Fried Chicken Is Back | Senopati, Jakarta",
+        "seo_desc": "BEBOP's fried chicken is back on Jl. Senopati 61, every night, all night. Book a table on WhatsApp.",
+        "date": "17 December 2026", "iso": "2026-12-17",
+        "standfirst": "It’s that time of the year again: our fried chicken is back, every night, all night.",
+        "cover": "bebop-fried-chicken.jpg",
+        "body": f"""<figure>{img("bebop-fried-chicken.jpg", "BEBOP fried chicken served in a bucket")}</figure>
+<p><strong>Jakarta, 17 December 2026</strong> — It’s that time of the year again. BEBOP’s fried chicken is back on the menu, and it’s better than ever. Since 7 December it has been on every night, all night, at Jl. Senopati 61.</p>
+<h2>The music? Crisp. The fried chicken? Crispier.</h2>
+<p>Crisp, glazed and finished with sesame, served in a bucket for the table. It is made to share across the table while the band plays or the DJs take over, and it’s the way we like to end the year.</p>
+<h2>When to come</h2>
+<p>BEBOP is open every day from 17:00 till late, and the fried chicken is on all night. Pair it with <a href="/bebop/live-music/">live jazz on Mondays and Fridays</a>, Trivia Tuesdays, or one of our weekly DJ nights from 20:00.</p>
+<p>See the rest of what’s on in <a href="/bebop/kitchen/">the BEBOP kitchen</a>.</p>
+<div class="box">
+<h3 class="h4">BEBOP Bar + Kitchen</h3>
+<p>{BE["address"]}<br>Every day, 17:00 till late<br><a href="{BE["book"]}" target="_blank" rel="noopener">Book on WhatsApp</a> · <a href="{BE["instagram"]}" target="_blank" rel="noopener">{BE["ig_handle"]}</a></p>
+<p lang="id">Ayam goreng BEBOP kembali, setiap malam di Jl. Senopati 61. Reservasi meja lewat WhatsApp.</p>
+</div>
+<p><a class="btn" href="{BE["book"]}" target="_blank" rel="noopener">Book a table</a></p>""",
+    },
     {
         # Also BRIQ's Google Ads landing page: keep it free of drink wording and of photos with bottles or glasses.
         "slug": "steak-frites-in-jakarta-at-briq-bistro",
